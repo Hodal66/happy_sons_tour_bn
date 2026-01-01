@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Car Request Notification</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #333; background: #f9f9f9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+        .header h1 { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+        .header p { opacity: 0.9; font-size: 16px; }
+        .content { padding: 40px; }
+        .section { margin-bottom: 30px; }
+        .section-title { color: #667eea; font-size: 18px; font-weight: 600; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .info-item { background: #f8f9fa; padding: 15px; border-radius: 8px; }
+        .label { font-weight: 600; color: #666; font-size: 14px; margin-bottom: 5px; }
+        .value { color: #333; font-size: 16px; }
+        .status-badge { display: inline-block; padding: 6px 12px; background: #ffd700; color: #333; border-radius: 20px; font-size: 14px; font-weight: 600; }
+        .button { display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; margin-top: 20px; transition: transform 0.2s; }
+        .button:hover { transform: translateY(-2px); }
+        .footer { text-align: center; padding: 30px; color: #888; font-size: 14px; border-top: 1px solid #eee; }
+        @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } .content { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Car Request</h1>
+            <p>A new booking request has been submitted and requires your attention</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Request Overview</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">Request Number</div>
+                        <div class="value">{{requestNumber}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Car Name</div>
+                        <div class="value">{{carName}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Customer Name</div>
+                        <div class="value">{{userName}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Customer Email</div>
+                        <div class="value">{{userEmail}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Pickup Date</div>
+                        <div class="value">{{pickupDate}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Dropoff Date</div>
+                        <div class="value">{{dropoffDate}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Total Price</div>
+                        <div class="value">{{totalPrice}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Status</div>
+                        <div class="status-badge">{{status}}</div>
+                    </div>
+                </div>
+            </div>
+
+            {{#if notes}}
+            <div class="section">
+                <h2 class="section-title">Additional Notes</h2>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <p style="color: #666; font-style: italic;">{{notes}}</p>
+                </div>
+            </div>
+            {{/if}}
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="{{frontendUrl}}/admin/requests/{{requestId}}" class="button">
+                    📋 Review This Request
+                </a>
+                <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                    Please review this request within 24 hours
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© {{currentYear}} HappySonsTour. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #aaa;">
+                This is an automated notification. Please do not reply to this email.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

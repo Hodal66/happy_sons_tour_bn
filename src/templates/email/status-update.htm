@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Update</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #333; background: #f9f9f9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .header { padding: 40px 20px; text-align: center; }
+        .status-icon { font-size: 70px; margin-bottom: 20px; }
+        .status-updated { color: #7c3aed; font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+        .status-subtitle { color: #666; font-size: 18px; font-weight: 300; }
+        .content { padding: 40px; }
+        .greeting { font-size: 20px; color: #333; margin-bottom: 30px; }
+        .status-change { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; padding: 30px; border-radius: 10px; text-align: center; margin: 25px 0; }
+        .status-old { font-size: 18px; opacity: 0.8; margin-bottom: 10px; }
+        .status-arrow { font-size: 24px; margin: 10px 0; }
+        .status-new { font-size: 24px; font-weight: 700; }
+        .request-info { background: #f8f9fa; border-radius: 10px; padding: 25px; margin: 25px 0; }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .info-item { padding: 15px; background: white; border-radius: 8px; }
+        .label { color: #666; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+        .value { color: #333; font-size: 16px; font-weight: 600; }
+        .notes-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 25px 0; }
+        .notes-title { color: #92400e; font-weight: 600; margin-bottom: 10px; }
+        .action-button { display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; margin: 20px 0; transition: all 0.3s; }
+        .action-button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3); }
+        .footer { text-align: center; padding: 30px; color: #666; font-size: 14px; border-top: 1px solid #eee; background: #fafafa; }
+        @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } .content { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="status-icon">🔄</div>
+            <div class="status-updated">Status Updated</div>
+            <div class="status-subtitle">Your request status has been changed</div>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">
+                Dear <strong>{{userName}}</strong>,
+            </div>
+            
+            <p style="color: #666; margin-bottom: 20px;">
+                We wanted to inform you that the status of your {{type}} request has been updated.
+            </p>
+            
+            <div class="status-change">
+                <div class="status-old">Previous Status: {{oldStatus}}</div>
+                <div class="status-arrow">↓</div>
+                <div class="status-new">New Status: {{newStatus}}</div>
+            </div>
+            
+            <div class="request-info">
+                <div style="color: #7c3aed; font-weight: 600; margin-bottom: 20px; font-size: 18px;">Request Details</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">Request Number</div>
+                        <div class="value">{{requestId}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Service Type</div>
+                        <div class="value">{{type}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Updated On</div>
+                        <div class="value">{{submittedAt}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Reference</div>
+                        <div class="value">#{{requestId}}</div>
+                    </div>
+                </div>
+            </div>
+            
+            {{#if notes}}
+            <div class="notes-box">
+                <div class="notes-title">📝 Update Notes:</div>
+                <p style="color: #92400e;">{{notes}}</p>
+            </div>
+            {{/if}}
+            
+            <div style="text-align: center;">
+                <a href="{{frontendUrl}}/my-requests/{{requestId}}" class="action-button">
+                    👁️ View Updated Request
+                </a>
+                <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                    Click the button above to see the complete details of your updated request
+                </p>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 8px; text-align: center;">
+                <div style="color: #1e40af; font-weight: 600; margin-bottom: 10px;">Need Assistance?</div>
+                <p style="color: #666; margin-bottom: 10px;">Our support team is available to help with any questions</p>
+                <div style="color: #7c3aed; font-weight: 600;">✉️ support@happysonstour.com</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© {{currentYear}} HappySonsTour. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #999;">
+                This is an automated status update notification. Please do not reply to this email.
+                If you have any concerns about this status change, contact our support team.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

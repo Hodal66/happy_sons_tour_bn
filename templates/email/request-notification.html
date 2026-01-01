@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Request Notification - Travel Services</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .content {
+      padding: 40px 30px;
+    }
+    .content h2 {
+      color: #333;
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .content p {
+      margin-bottom: 20px;
+      color: #666;
+      font-size: 16px;
+    }
+    .info-box {
+      background: #f8f9fa;
+      border-left: 4px solid #f5576c;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 4px;
+    }
+    .info-box strong {
+      color: #333;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .info-box span {
+      color: #666;
+    }
+    .button {
+      display: inline-block;
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .button:hover {
+      opacity: 0.9;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #888;
+      font-size: 14px;
+      border-top: 1px solid #eee;
+      background: #f9f9f9;
+    }
+    .alert-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #ffc107;
+      color: #333;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📋 New Request Received</h1>
+    </div>
+    <div class="content">
+      <h2>New {{type}} Request</h2>
+      <p>A new booking request has been submitted and requires your review.</p>
+      
+      <div class="alert-badge">Action Required</div>
+      
+      <div class="info-box">
+        <strong>Customer Name:</strong>
+        <span>{{userName}}</span>
+      </div>
+      
+      <div class="info-box">
+        <strong>Customer Email:</strong>
+        <span>{{userEmail}}</span>
+      </div>
+      
+      <div class="info-box">
+        <strong>Request Number:</strong>
+        <span>{{requestNumber}}</span>
+      </div>
+      
+      <div class="info-box">
+        <strong>Request ID:</strong>
+        <span>{{requestId}}</span>
+      </div>
+      
+      <div class="info-box">
+        <strong>Submitted At:</strong>
+        <span>{{submittedAt}}</span>
+      </div>
+      
+      {{#if notes}}
+      <div class="info-box">
+        <strong>Notes:</strong>
+        <span>{{notes}}</span>
+      </div>
+      {{/if}}
+      
+      <p>Please review this request in the admin dashboard and take appropriate action.</p>
+      
+      <p style="text-align: center;">
+        <a href="{{frontendUrl}}/admin/requests/{{requestId}}" class="button">Review Request</a>
+      </p>
+    </div>
+    <div class="footer">
+      <p><strong>Travel Services Admin</strong></p>
+      <p>© {{currentYear}} Travel Services. All rights reserved.</p>
+      <p>This is an automated notification.</p>
+    </div>
+  </div>
+</body>
+</html>
+
